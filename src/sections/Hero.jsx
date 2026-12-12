@@ -1,50 +1,9 @@
-import { useRef, useLayoutEffect } from "react";
-import gsap from "gsap";
+import { useRef } from "react";
 import { ArrowDown } from "lucide-react";
-
 import "../styles/Hero.css";
 
 export default function Hero() {
   const heroRef = useRef(null);
-
-  useLayoutEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const ctx = gsap.context(() => {
-      const timeline = gsap.timeline({
-        defaults: {
-          ease: "power3.out",
-        },
-      });
-
-      timeline
-        .from(".hero-background-title", {
-          opacity: 0,
-          scale: 1.1,
-          duration: 1.5,
-        })
-        .from(
-          ".hero-object",
-          {
-            opacity: 0,
-            scale: 0.85,
-            duration: 1.5,
-          },
-          "-=1",
-        )
-        .from(
-          ".hero-intro-item",
-          {
-            opacity: 0,
-            y: 35,
-            duration: 0.9,
-            stagger: 0.15,
-          },
-          "-=0.8",
-        );
-    }, heroRef);
-
-    return () => ctx.revert();
-  }, []);
 
   return (
     <section ref={heroRef} className="luxury-hero">
@@ -53,7 +12,12 @@ export default function Hero() {
       </div>
 
       <div className="hero-object">
-        <img src="/images/fabric.webp" alt="Natural linen fabric in flowing folds" fetchPriority="high" />
+        <img
+          src="/images/fabric.webp"
+          alt="Natural linen fabric in flowing folds"
+          fetchPriority="high"
+          loading="eager"
+        />
       </div>
 
       <div className="hero-editorial">
