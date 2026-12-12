@@ -1,0 +1,1 @@
+Poly Haven Rough Linen, user-provided original archive. Diffuse map was blue; recolored to warm beige preserving luminance. Normal and roughness maps unchanged. Procedural geometry is not a cloth simulation. Open this complete project in a new folder. npm install; npm run dev; npm run build.

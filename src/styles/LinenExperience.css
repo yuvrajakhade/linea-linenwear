@@ -1,0 +1,310 @@
+.linen-experience {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  color: #f5f1e8;
+  transition: background-color 0.7s ease;
+
+  background-image: radial-gradient(
+    ellipse at 60% 40%,
+    rgba(255, 255, 255, 0.17),
+    transparent 70%
+  );
+}
+
+.linen-experience::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+
+  background: linear-gradient(
+    to top,
+    rgba(15, 15, 10, 0.78),
+    rgba(15, 15, 10, 0.1) 35%,
+    transparent 60%
+  );
+}
+
+.linen-background-word {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(90px, 22vw, 380px);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+
+  color: rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+  user-select: none;
+}
+
+.linen-canvas {
+  position: absolute;
+  inset: 0 0 15%;
+  z-index: 1;
+}
+
+.linen-reveal {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.linen-reveal img {
+  height: 100%;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 18%,
+    black 82%,
+    transparent
+  );
+}
+
+.shirt-reveal {
+  padding: 4vh 0 12vh;
+}
+
+.model-reveal {
+  justify-content: flex-end;
+  padding-right: 12%;
+}
+
+.linen-stage-number {
+  position: absolute;
+  top: 5%;
+  left: 6%;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.linen-stage-number span {
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.linen-stage-number strong {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 35px;
+  font-weight: 500;
+}
+
+.linen-scroll-hint {
+  position: absolute;
+  top: 6%;
+  right: 6%;
+  z-index: 5;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.linen-editorial {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 13%;
+  z-index: 4;
+  pointer-events: none;
+  animation: linen-text-in 0.6s ease both;
+}
+
+.linen-editorial > span {
+  font-size: 10px;
+  letter-spacing: 4px;
+  opacity: 0.9;
+}
+
+.linen-editorial h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(45px, 7.5vw, 120px);
+  line-height: 0.9;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  margin: 20px 0;
+  max-width: 900px;
+}
+
+.linen-editorial p {
+  max-width: 400px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #f5f1e8;
+}
+
+.linen-collection-link {
+  display: inline-flex;
+  margin-top: 25px;
+  padding: 16px 25px;
+  background: #f5f1e8;
+  color: #242520;
+  font-size: 12px;
+  pointer-events: auto;
+  transition: background 0.3s;
+}
+
+.linen-collection-link:hover {
+  background: #d8c3a5;
+}
+
+.linen-stage-nav {
+  position: absolute;
+  bottom: 5%;
+  left: 6%;
+  right: 6%;
+  z-index: 6;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 15px;
+}
+
+.linen-stage-nav > div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 9px;
+  letter-spacing: 2px;
+  opacity: 0.4;
+  transition: opacity 0.3s;
+}
+
+.linen-stage-nav > div.active {
+  opacity: 1;
+}
+
+.linen-stage-nav span {
+  font-size: 12px;
+}
+
+.linen-progress {
+  position: absolute;
+  bottom: 3%;
+  left: 6%;
+  right: 6%;
+  z-index: 6;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.linen-progress > div {
+  width: 100%;
+  height: 100%;
+  background: #f5f1e8;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+@keyframes linen-text-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .linen-canvas {
+    inset: 8% 0 25%;
+  }
+
+  .linen-editorial {
+    bottom: 12%;
+  }
+
+  .linen-editorial h2 {
+    font-size: clamp(42px, 11vw, 75px);
+  }
+
+  .linen-editorial p {
+    font-size: 13px;
+    max-width: 85%;
+  }
+
+  .linen-scroll-hint,
+  .linen-stage-nav {
+    display: none;
+  }
+
+  .model-reveal {
+    padding-right: 0;
+    justify-content: center;
+  }
+
+  .linen-reveal img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .shirt-reveal img {
+    object-fit: contain;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .linen-experience,
+  .linen-stage-nav > div {
+    transition: none;
+  }
+
+  .linen-editorial {
+    animation: none;
+  }
+}
+
+/* Editorial photography supports the live procedural process, rather than replacing it. */
+.linen-photo-atmosphere { position:absolute; inset:0; z-index:-1; overflow:hidden; }
+.linen-photo-atmosphere img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 45%; opacity:0; transition:opacity .7s ease; }
+.linen-photo-atmosphere img.visible { opacity:.24; }
+.stage-0 .linen-photo-atmosphere img.visible { opacity:.88; object-position:center 45%; }
+.stage-0 .linen-canvas { opacity:.22; }
+.stage-0 .linen-photo-atmosphere { filter:saturate(.85); }
+.linen-background-word { z-index:0; font-size:clamp(75px, 19vw, 300px); }
+.linen-canvas { inset: 2% 1% 18% 24%; pointer-events:none; }
+.linen-editorial { right:auto; max-width: min(65vw, 780px); bottom:14%; }
+.linen-editorial h2 { font-size:clamp(48px, 6.6vw, 105px); text-wrap:balance; }
+.linen-experience::after { background:linear-gradient(90deg,rgba(20,19,15,.50),transparent 75%),linear-gradient(0deg,rgba(20,19,15,.85),transparent 58%); }
+.model-reveal { padding-right:7%; }
+.model-reveal img { mask-image:linear-gradient(90deg,transparent,black 12%,black 90%,transparent); }
+.linen-stage-nav > div { opacity:.65; }
+.linen-static-journey article { display:grid; grid-template-columns:1fr 1fr; align-items:center; background:#343d2b; color:#f5f1e8; }
+.linen-static-journey img { width:100%; height: min(65vh, 650px); object-fit:cover; }
+.linen-static-journey article > div { padding:8%; }
+.linen-static-journey h2 { font-size:clamp(38px,6vw,90px); line-height:1; margin:18px 0; }
+@media(max-width:768px){
+ .linen-canvas { inset:9% 0 30%; }
+ .linen-editorial { max-width:88%; bottom:9%; }
+ .linen-editorial h2 { font-size:clamp(40px,10vw,65px); }
+ .model-reveal { padding-right:0; }
+ .linen-static-journey article { grid-template-columns:1fr; }
+ .linen-static-journey img { height:45vh; }
+}
+
+/* Larger central process visuals; preserve mobile editorial space. */
+@media(min-width:769px){ .linen-canvas { inset: 0 0 14% 16%; } .linen-editorial h2 { font-size:clamp(48px,6vw,96px); } }
+
+/* Keep the process visible without reducing editorial contrast. */
+.stage-1 .linen-photo-atmosphere img.visible, .stage-2 .linen-photo-atmosphere img.visible { opacity: .13; }
+.stage-1::after, .stage-2::after, .stage-3::after, .stage-4::after { background: linear-gradient(90deg, rgba(20,19,15,.45), transparent 65%), linear-gradient(0deg, rgba(20,19,15,.85), transparent 46%); }

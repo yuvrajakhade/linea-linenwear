@@ -1,0 +1,151 @@
+.luxury-hero {
+  position: relative;
+  min-height: calc(100svh - 80px);
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(
+    ellipse at 55% 40%,
+    #f5ebdd 0%,
+    #d8c3a5 55%,
+    #b49b7c 100%
+  );
+}
+
+.hero-background-title {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(100px, 27vw, 460px);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  color: rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.hero-object {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.hero-editorial {
+  position: relative;
+  z-index: 2;
+  min-height: calc(100svh - 80px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 6% 7%;
+  pointer-events: none;
+}
+
+.hero-kicker {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  color: #4b5439;
+}
+
+.hero-editorial h1 {
+  font-size: clamp(65px, 8vw, 130px);
+  line-height: 0.85;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+  color: #242520;
+  margin: 24px 0;
+}
+
+.hero-editorial h1 em {
+  color: #4b5439;
+}
+
+.hero-editorial p {
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 340px;
+  color: #453b30;
+}
+
+.hero-explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 24px;
+  margin-top: 24px;
+  background: #242520;
+  color: #f5f1e8;
+  font-size: 12px;
+  letter-spacing: 1px;
+  pointer-events: auto;
+  transition: background 0.3s ease;
+}
+
+.hero-explore:hover {
+  background: #4b5439;
+}
+
+.hero-edition {
+  position: absolute;
+  top: 30px;
+  left: 7%;
+  font-size: 10px;
+  letter-spacing: 3px;
+  z-index: 3;
+}
+
+.hero-scroll-note {
+  position: absolute;
+  bottom: 35px;
+  right: 5%;
+  font-size: 10px;
+  letter-spacing: 3px;
+  z-index: 3;
+  writing-mode: vertical-rl;
+}
+
+@media (max-width: 768px) {
+  .hero-editorial {
+    padding: 8% 6%;
+  }
+
+  .hero-editorial h1 {
+    font-size: clamp(55px, 12vw, 90px);
+  }
+
+  .hero-object {
+    height: 65%;
+  }
+
+  .hero-background-title {
+    align-items: flex-start;
+    padding-top: 20vh;
+  }
+
+  .hero-scroll-note {
+    display: none;
+  }
+}
+
+/* Full-bleed editorial opening; no model before the journey. */
+.luxury-hero { background:#72583e; color:#f5f1e8; }
+.hero-object { z-index:0; overflow:hidden; }
+.hero-object img { width:100%; height:100%; object-fit:cover; object-position:60% center; animation:hero-drift 16s ease-in-out infinite alternate; }
+.hero-background-title { z-index:1; color:rgba(255,255,255,.14); }
+.luxury-hero::after { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(90deg,rgba(31,24,17,.66),transparent 90%),linear-gradient(0deg,rgba(31,24,17,.42),transparent 70%); }
+.hero-editorial { padding-bottom:5%; }
+.hero-editorial h1,.hero-editorial h1 em,.hero-editorial p,.hero-kicker { color:#f5f1e8; }
+.hero-editorial h1 em { color:#e7cba6; }
+.hero-explore { background:#f5f1e8; color:#242520; }
+.hero-explore:hover { background:#d8c3a5; }
+.hero-edition,.hero-scroll-note { color:#f5f1e8; }
+@keyframes hero-drift { from { transform:scale(1.025) translateX(-.5%); } to { transform:scale(1.12) translateX(.7%); } }
+@media(max-width:768px){ .hero-object { height:100%; } .hero-editorial { padding-bottom:12%; } .hero-background-title { padding-top:15vh; } }
+@media(prefers-reduced-motion:reduce){ .hero-object img { animation:none; } }

@@ -1,0 +1,402 @@
+html {
+  scroll-behavior: smooth;
+}
+
+.navbar {
+  height: 80px;
+  padding: 0 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #d8c3a5;
+}
+
+.logo {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: 8px;
+}
+
+.navbar nav {
+  display: flex;
+  gap: 32px;
+  font-size: 13px;
+}
+
+.hero {
+  min-height: calc(100svh - 80px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 10%;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: var(--color-olive);
+}
+
+.hero h1 {
+  font-size: clamp(60px, 7vw, 110px);
+  font-weight: 500;
+  line-height: 0.95;
+  margin: 32px 0;
+}
+
+.hero h1 em {
+  color: var(--color-olive);
+}
+
+.hero p {
+  max-width: 360px;
+  line-height: 1.8;
+  color: var(--color-brown);
+}
+
+.hero-button {
+  margin-top: 36px;
+  padding: 18px 26px;
+  background: var(--color-charcoal);
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  transition: background 0.3s ease;
+}
+
+.hero-button:hover {
+  background: var(--color-olive);
+}
+
+.hero-image {
+  overflow: hidden;
+  background: var(--color-sand);
+  min-height: 450px;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.placeholder {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+
+.placeholder h2 {
+  font-size: clamp(40px, 6vw, 80px);
+}
+
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-content {
+    padding: 60px 7%;
+  }
+
+  .navbar nav {
+    gap: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.journey-stage {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #f5f1e8;
+  text-align: center;
+}
+
+.stage-content span {
+  font-size: 12px;
+  letter-spacing: 5px;
+}
+
+.stage-content h2 {
+  font-size: clamp(60px, 10vw, 140px);
+  line-height: 1;
+  margin: 24px 0;
+}
+
+.stage-content p {
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+/* Cinematic Journey */
+
+.cinematic-journey {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background: #242520;
+}
+
+.cinematic-panel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 45% 55%;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.cinematic-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12%;
+  color: #f5f1e8;
+}
+
+.cinematic-number {
+  font-size: 13px;
+  letter-spacing: 5px;
+}
+
+.cinematic-content h2 {
+  font-size: clamp(48px, 7vw, 105px);
+  line-height: 0.95;
+  font-weight: 500;
+  margin: 30px 0;
+}
+
+.cinematic-content p {
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.scroll-label {
+  margin-top: 60px;
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.cinematic-image {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.cinematic-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 768px) {
+  .cinematic-panel {
+    grid-template-columns: 1fr;
+    grid-template-rows: 40% 60%;
+  }
+
+  .cinematic-content {
+    padding: 6%;
+  }
+
+  .cinematic-content h2 {
+    font-size: clamp(36px, 9vw, 60px);
+    margin: 14px 0;
+  }
+
+  .scroll-label {
+    margin-top: 20px;
+  }
+}
+
+/* Product and model image positioning */
+
+.cinematic-panel:nth-child(5) .cinematic-image img,
+.cinematic-panel:nth-child(6) .cinematic-image img {
+  object-fit: contain;
+  object-position: center;
+}
+
+.cinematic-image {
+  min-width: 0;
+  min-height: 0;
+}
+
+.cinematic-content {
+  will-change: transform, opacity;
+}
+.hero-image {
+  position: relative;
+  min-height: 500px;
+  background: radial-gradient(ellipse at center, #eadbc5, #b49b7c);
+}
+
+.hero-image canvas {
+  display: block;
+}
+.cinematic-image canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fabric-transition {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.fabric-layer,
+.shirt-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform, opacity;
+}
+
+.shirt-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Full-screen cinematic experience */
+
+.cinematic-journey {
+  height: 100svh;
+  background: #242520;
+  isolation: isolate;
+}
+
+.cinematic-panel {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+
+.cinematic-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.cinematic-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cinematic-content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 5% 7%;
+  justify-content: flex-end;
+  pointer-events: none;
+  color: #f5f1e8;
+  background: linear-gradient(0deg, rgba(20, 20, 15, 0.75), transparent 55%);
+}
+
+.cinematic-content h2 {
+  font-size: clamp(55px, 9vw, 140px);
+  margin: 15px 0;
+  letter-spacing: -0.045em;
+}
+
+.cinematic-content p {
+  font-size: 16px;
+  max-width: 450px;
+}
+
+.cinematic-number {
+  position: absolute;
+  top: 5%;
+  left: 7%;
+}
+
+.scroll-label {
+  margin-top: 24px;
+}
+
+@media (max-width: 768px) {
+  .cinematic-content {
+    padding: 8% 6%;
+  }
+
+  .cinematic-content h2 {
+    font-size: clamp(40px, 10vw, 75px);
+  }
+}
+.background-typography {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(70px, 21vw, 320px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.15);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.journey-progress {
+  position: absolute;
+  bottom: 20px;
+  left: 7%;
+  right: 7%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.25);
+  z-index: 10;
+}
+
+.journey-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: #f5f1e8;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.cinematic-image {
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.cinematic-panel {
+  will-change: opacity;
+}
+
+.background-typography {
+  overflow: hidden;
+}
+
+.cinematic-content {
+  padding-bottom: 65px;
+}
